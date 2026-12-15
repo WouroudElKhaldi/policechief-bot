@@ -1,0 +1,183 @@
+# Screen map — FILL THIS IN WITH tools/calibrate.py
+# Coordinates are in screen pixels of YOUR phone (portrait). Regions are [x1, y1, x2, y2].
+# The values below are placeholders for a 1080x2400 screen and WILL be wrong for you.
+
+resolution: [1080, 2400]
+
+# Where each resource number sits on the HQ top bar (read by OCR)
+resource_regions:
+  cash:        [110, 60, 300, 110]
+  ammo:        [330, 60, 520, 110]
+  electricity: [550, 60, 740, 110]
+  gas:         [770, 60, 960, 110]
+  gems:        [880, 140, 1060, 190]
+
+# Text that identifies each screen (OCR, case-insensitive, any one match is enough)
+screen_signatures:
+  hq:            ["chief's office", "patrol division"]
+  research:      ["research", "development", "economy", "battle"]
+  training:      ["train", "academy"]
+  map_search:    ["criminal", "crime boss", "search"]
+  hero:          ["hero", "level up"]
+  mail:          ["mail", "claim all"]
+  daily_tasks:   ["daily task"]
+
+# Named buttons. `cost` tells the guards what a tap can spend.
+#   cost: none | resources | gems | DANGER
+# DANGER buttons are never tapped. List them so the bot knows where NOT to touch.
+buttons:
+  back:                   {xy: [70, 150],    cost: none}
+  close_popup:            {xy: [1000, 420],  cost: none}
+  # HQ & chores
+  collect_income:         {xy: [540, 1300],  cost: none}
+  open_mail:              {xy: [1000, 1900], cost: none}
+  mail_claim_all:         {xy: [540, 2200],  cost: none}
+  open_daily_tasks:       {xy: [80, 1700],   cost: none}
+  daily_tab:              {xy: [270, 400],   cost: none}
+  growth_tab:             {xy: [810, 400],   cost: none}
+  tasks_claim_all:        {xy: [540, 2200],  cost: none}
+  alliance_help_all:      {xy: [960, 1600],  cost: none}
+  # Buildings, research, troops
+  open_chiefs_office:     {xy: [540, 1100],  cost: none}
+  upgrade_button:         {xy: [540, 2150],  cost: resources}
+  open_research:          {xy: [300, 1500],  cost: none}
+  research_first_node:    {xy: [540, 900],   cost: none}
+  research_start:         {xy: [540, 2150],  cost: resources}
+  train_tab:              {xy: [300, 1800],  cost: none}
+  promote_tab:            {xy: [780, 1800],  cost: none}
+  train_max:              {xy: [900, 1950],  cost: none}
+  train_start:            {xy: [540, 2150],  cost: resources}
+  # Map: confiscation & combat
+  open_map_search:        {xy: [980, 2250],  cost: none}
+  search_criminal:        {xy: [300, 2000],  cost: none}
+  search_crime_boss:      {xy: [780, 2000],  cost: none}
+  level_minus:            {xy: [200, 2100],  cost: none}
+  level_plus:             {xy: [880, 2100],  cost: none}
+  search_go:              {xy: [540, 2250],  cost: none}
+  attack:                 {xy: [540, 1600],  cost: none}
+  confiscate_here:        {xy: [540, 1600],  cost: none}
+  march_deploy:           {xy: [800, 2250],  cost: resources}
+  # K9 & Press Office
+  open_k9:                {xy: [700, 1300],  cost: none}
+  k9_ops_dispatch_all:    {xy: [540, 2150],  cost: none}
+  open_press_office:      {xy: [400, 1200],  cost: none}
+  order_emergency_deployment: {xy: [540, 700],  cost: none}
+  order_advance_preparations: {xy: [540, 1300], cost: none}
+  order_issue:            {xy: [540, 2100],  cost: none}
+  # Alliance chat
+  open_alliance_chat:     {xy: [540, 2330],  cost: none}
+  chat_input:             {xy: [450, 2300],  cost: none}
+  chat_send:              {xy: [990, 2300],  cost: none}
+  open_training:          {xy: [760, 1500],  cost: none}
+  # PD survey pages (read-only: every button here must be cost none)
+  open_chief_profile:     {xy: [80, 100],    cost: none}   # avatar top-left: power, level, kills
+  open_resource_details:  {xy: [400, 85],    cost: none}   # tap the resource bar: totals + protected
+  open_heroes:            {xy: [120, 2300],  cost: none}   # Hero Hall / hero list
+  open_hero_bootcamp:     {xy: [620, 1450],  cost: none}   # hero training camp building
+  open_troops:            {xy: [940, 2300],  cost: none}   # troop overview (Command Center)
+  open_sapphire_bay:      {xy: [80, 1950],   cost: none}   # island button
+  open_alliance:          {xy: [760, 2300],  cost: none}   # alliance main page
+  alliance_members_tab:   {xy: [540, 1500],  cost: none}
+  open_queues:            {xy: [40, 900],    cost: none}   # left-side build/research/training queue list
+  # Gems & money
+  speedup_with_gems:      {xy: [540, 1800],  cost: gems}
+  store_tab:              {xy: [80, 2300],   cost: DANGER}
+  first_purchase_offer:   {xy: [100, 450],   cost: DANGER}
+
+# Groups picked by a parameter (pick:group.{param})
+resource_tab:          # confiscation search tabs
+  cash:        {xy: [150, 1850], cost: none}
+  ammo:        {xy: [350, 1850], cost: none}
+  electricity: {xy: [550, 1850], cost: none}
+  gas:         {xy: [750, 1850], cost: none}
+troop_tab:             # academy selector on the training screen
+  guard:       {xy: [200, 600],  cost: none}
+  biker:       {xy: [540, 600],  cost: none}
+  marksman:    {xy: [880, 600],  cost: none}
+squad_slot:            # squad presets on the deploy screen (your 5 marches)
+  "1": {xy: [150, 1700], cost: none}
+  "2": {xy: [340, 1700], cost: none}
+  "3": {xy: [540, 1700], cost: none}
+  "4": {xy: [740, 1700], cost: none}
+  "5": {xy: [930, 1700], cost: none}
+
+# Region of the alliance chat messages (read by OCR)
+chat_region: [0, 300, 1080, 2200]
+
+# How many taps on level_minus reset the search slider to level 1
+level_slider_reset_taps: 12
+
+# PD survey: pages the bot opens and reads (OCR) 1-2× a day. Read-only: only cost:none buttons.
+#   open: buttons to reach the page · swipes: scroll the list this many times (stops at the end)
+#   backs: BACK presses to return to the PD
+survey:
+  swipe: [540, 1800, 540, 900]     # scroll-down gesture used on long lists
+  keep: 30                         # survey files kept in data/survey/
+  pages:
+    - {name: chief_profile, label: "Chief profile (power, level)", open: [open_chief_profile], backs: 1}
+    - {name: chiefs_office, label: "Chief's Office (level, upgrade timer, next requirements)", open: [open_chiefs_office], backs: 1}
+    - {name: queues,        label: "Build, research and training queues", open: [open_queues], backs: 1}
+    - {name: resources,     label: "Resources (totals, protected)", open: [open_resource_details], swipes: 1, backs: 1}
+    - {name: heroes,        label: "Heroes (levels, stars, gear)", open: [open_heroes], swipes: 4, backs: 1}
+    - {name: hero_bootcamp, label: "Hero Bootcamp", open: [open_hero_bootcamp], swipes: 1, backs: 1}
+    - {name: troops,        label: "Troops (tiers and counts)", open: [open_troops], swipes: 2, backs: 1}
+    - {name: sapphire_bay,  label: "Sapphire Bay (prosperity, buildings)", open: [open_sapphire_bay, "wait:3"], backs: 1}
+    - {name: alliance,      label: "Alliance (name, rank, members, tech)", open: [open_alliance], swipes: 1, backs: 1}
+    - {name: alliance_members, label: "Alliance members", open: [open_alliance, alliance_members_tab], swipes: 3, backs: 2}
+
+# Routines: the ONLY things the rules engine, the AI and the dashboard can run.
+# Step syntax:
+#   button_name           tap that button
+#   pick:group.{param}    tap the button for that parameter, e.g. resource_tab.ammo
+#   level:{param}         reset the level slider to 1, then tap + (level-1) times
+#   wait:2                pause 2 seconds
+# Params: [lo, hi] = number range, [a, b, c] = choices; {values: ..., default: x} = optional.
+# `purpose` tells the resource guard what the spend is for (settings.yaml allowed_for).
+routines:
+  collect_income:   {steps: [collect_income], purpose: free}
+  claim_mail:       {steps: [open_mail, mail_claim_all, back], purpose: free}
+  claim_daily:      {steps: [open_daily_tasks, daily_tab, tasks_claim_all, back], purpose: free}
+  claim_growth:     {steps: [open_daily_tasks, growth_tab, tasks_claim_all, back], purpose: free}
+  alliance_help:    {steps: [alliance_help_all], purpose: free}
+  k9_special_ops:   {steps: [open_k9, k9_ops_dispatch_all, back], purpose: free}
+  emergency_deployment: {steps: [open_press_office, order_emergency_deployment, order_issue, back], purpose: free}
+  advance_preparations: {steps: [open_press_office, order_advance_preparations, order_issue, back], purpose: free}
+  read_alliance_chat:   {steps: [open_alliance_chat, "wait:1"], purpose: free}
+
+  upgrade_chiefs_office:
+    steps: [open_chiefs_office, upgrade_button, back]
+    purpose: chiefs_office
+  start_research:
+    steps: [open_research, research_first_node, research_start, back, back]
+    purpose: research
+  train_troops:
+    params: {troop: [guard, biker, marksman]}
+    steps: [open_training, "pick:troop_tab.{troop}", train_tab, train_max, train_start, back]
+    purpose: training
+  promote_troops:
+    params: {troop: [guard, biker, marksman]}
+    steps: [open_training, "pick:troop_tab.{troop}", promote_tab, train_max, train_start, back]
+    purpose: training
+
+  gather:          # "go confiscate a level 4 ammo" → gather(resource=ammo, level=4)
+    params:
+      resource: [cash, ammo, electricity, gas]
+      level: [1, 10]
+      squad: {values: ["1", "2", "3", "4", "5"], default: "5"}
+    steps: [open_map_search, "pick:resource_tab.{resource}", "level:{level}", search_go, "wait:2",
+            confiscate_here, "pick:squad_slot.{squad}", march_deploy]
+    purpose: gathering_march
+  attack_criminal:
+    params:
+      level: [1, 40]
+      squad: {values: ["1", "2", "3", "4", "5"], default: "1"}
+    steps: [open_map_search, search_criminal, "level:{level}", search_go, "wait:2", attack,
+            "pick:squad_slot.{squad}", march_deploy]
+    purpose: combat
+  attack_crime_boss:
+    params:
+      level: [1, 6]
+      squad: {values: ["1", "2", "3", "4", "5"], default: "1"}
+    steps: [open_map_search, search_crime_boss, "level:{level}", search_go, "wait:2", attack,
+            "pick:squad_slot.{squad}", march_deploy]
+    purpose: combat

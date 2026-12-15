@@ -1,0 +1,9 @@
+# Your game account, limits and history live here: never commit
+data/
+logs/
+.env
+STOP
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

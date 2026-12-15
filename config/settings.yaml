@@ -1,0 +1,80 @@
+# ── Police Chief Bot settings ─────────────────────────────────────────
+# Everything marked (dashboard) can also be changed live from the Settings page.
+# Dashboard changes are saved to data/overrides.json and win over this file.
+
+game:
+  package: com.slg.policewar
+  device_serial: null          # null = the only connected device; or e.g. "R58M1234ABC"
+
+deepseek:
+  api_key_env: DEEPSEEK_API_KEY   # the key lives in this environment variable, never in a file
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
+  think_every_seconds: 180        # (dashboard) how often the AI plans in Ask/Auto mode
+  max_actions_per_plan: 5
+
+# ── HARD LIMITS ───────────────────────────────────────────────────────
+limits:
+  gems_per_day: 1000              # (dashboard)
+  day_resets_at_hour: 0           # local time (Asia/Beirut)
+  real_money: forbidden           # not configurable, not even from the dashboard
+  allow_pvp: false                # (dashboard) attacking other players' PDs
+
+combat:
+  criminal_max_level: 19          # (dashboard) owner can beat up to Lv19
+  crime_boss_max_level: 3         # (dashboard) Lv4 is too strong right now
+  marches: 5                      # squads that can be out at once
+  heroes_per_march: 3
+
+# Scarce resources: never below the floor, never more than the daily share.
+# Training and research also eat electricity and gas, so they are budgeted here too.
+resources:
+  electricity:
+    floor: 6_000_000              # (dashboard)
+    daily_spend_max_pct: 15       # (dashboard) % of the balance at the start of the day
+    allowed_for: [chiefs_office, chiefs_office_prereq, production_building, production_research,
+                  research, training]
+  gas:
+    floor: 2_000_000              # (dashboard)
+    daily_spend_max_pct: 15       # (dashboard)
+    allowed_for: [chiefs_office, chiefs_office_prereq, production_building, production_research,
+                  research, training, gathering_march, combat]
+  cash:
+    floor: 5_000_000
+  ammo:
+    floor: 5_000_000
+
+# Free chores the rules engine runs by itself (no AI, no cost). (dashboard: on/off + interval)
+chores:
+  alliance_help:         {enabled: true,  every_minutes: 5}
+  collect_income:        {enabled: true,  every_minutes: 10}
+  claim_daily:           {enabled: true,  every_minutes: 30}
+  claim_growth:          {enabled: true,  every_minutes: 30}
+  claim_mail:            {enabled: true,  every_minutes: 60}
+  k9_special_ops:        {enabled: false, every_minutes: 180}   # turn on once K9 is unlocked & calibrated
+  emergency_deployment:  {enabled: false, every_minutes: 485}   # Chief Order, 8h cooldown
+  advance_preparations:  {enabled: false, every_minutes: 1445}  # Chief Order, 24h cooldown
+  read_alliance_chat:    {enabled: false, every_minutes: 15}
+
+# PD survey: the bot opens your account pages (read-only, free buttons only) and writes down
+# what it sees, so DeepSeek plans from your real PD. Needs LIVE mode and calibrated pages.
+survey:
+  enabled: true                   # (dashboard)
+  on_start: true                  # first thing when the bot starts or goes LIVE
+  times_per_day: [1, 2]           # random count each day, at random moments in active_hours
+  min_gap_hours: 4
+
+dashboard:
+  host: 0.0.0.0                   # 0.0.0.0 = reachable from your phone on the same Wi-Fi
+  port: 8765
+  password_env: BOT_DASHBOARD_PASSWORD
+
+behaviour:
+  autopilot_mode: "off"           # (dashboard) "off" | "ask" | "auto" (keep the quotes)
+  dry_run: true                   # (dashboard) true = decide and log, never tap
+  session_minutes: 45             # (dashboard)
+  rest_minutes: [20, 60]
+  tap_jitter_px: 6
+  delay_seconds: [0.6, 1.8]
+  max_unknown_screens: 5
+  active_hours: [8, 2]            # (dashboard) only play between 08:00 and 02:00

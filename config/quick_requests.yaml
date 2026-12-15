@@ -1,0 +1,20 @@
+# One-tap buttons on the dashboard.
+#  - `routine` + `params` runs exactly that, no AI involved (fast, free).
+#  - `text` is sent to DeepSeek like you typed it (for smarter requests).
+#  - `ask` shows a small form first (e.g. pick a level) before running.
+quick:
+  - {id: chores,      label: "🧹 Do all chores",            routines: [collect_income, claim_mail, claim_daily, alliance_help]}
+  - {id: survey,      label: "🔎 Survey my PD now",         command: survey}
+  - {id: income,      label: "💵 Collect income",           routine: collect_income}
+  - {id: mail,        label: "✉️ Claim mail",               routine: claim_mail}
+  - {id: daily,       label: "✅ Claim dailies",            routine: claim_daily}
+  - {id: help,        label: "🤝 Alliance help",            routine: alliance_help}
+  - {id: gas,         label: "⛽ Gather gas",               routine: gather, params: {resource: gas},         ask: [level]}
+  - {id: elec,        label: "⚡ Gather electricity",       routine: gather, params: {resource: electricity}, ask: [level]}
+  - {id: ammo,        label: "🎯 Gather ammo",              routine: gather, params: {resource: ammo},        ask: [level]}
+  - {id: criminal,    label: "🚔 Hit a criminal",           routine: attack_criminal,   ask: [level]}
+  - {id: boss,        label: "💀 Hit a crime boss",         routine: attack_crime_boss, ask: [level]}
+  - {id: train,       label: "🏋️ Train troops",             routine: train_troops}
+  - {id: research,    label: "🔬 Start research",           routine: start_research}
+  - {id: plan,        label: "🧠 What should I do now?",    text: "Look at my resources and tell me the best 3 moves right now, then do the safe ones."}
+  - {id: scarce,      label: "📉 Fix my gas & electricity", text: "Gas and electricity are my bottleneck. Do whatever helps income of gas and electricity most without spending them."}
