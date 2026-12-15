@@ -79,7 +79,7 @@ class RoutineBook:
                 try:
                     val = int(val)
                 except (TypeError, ValueError):
-                    raise GuardViolation(f"'{key}' must be a number")
+                    raise GuardViolation(f"'{key}' must be a number") from None
                 if not rule[0] <= val <= rule[1]:
                     raise GuardViolation(f"'{key}'={val} outside allowed range {rule}")
             elif isinstance(rule, list):

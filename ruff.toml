@@ -1,0 +1,7 @@
+# Real mistakes only: unused or undefined names, risky defaults, broken comparisons.
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["F", "E7", "E9", "B"]
+ignore = ["B008", "E702"] # FastAPI declares its parameters this way

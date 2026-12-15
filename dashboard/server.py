@@ -110,7 +110,7 @@ def create_app(engine, password: str | None) -> FastAPI:
         try:
             engine.set_mode(body.mode)
         except (KeyError, ValueError) as e:
-            raise HTTPException(400, str(e))
+            raise HTTPException(400, str(e)) from e
         return {"ok": True}
 
     @app.get("/api/settings", dependencies=[Depends(auth)])
@@ -122,7 +122,7 @@ def create_app(engine, password: str | None) -> FastAPI:
         try:
             return {"key": body.key, "value": engine.update_setting(body.key, body.value)}
         except (KeyError, ValueError, TypeError) as e:
-            raise HTTPException(400, str(e))
+            raise HTTPException(400, str(e)) from e
 
     @app.get("/api/chat", dependencies=[Depends(auth)])
     def chat():

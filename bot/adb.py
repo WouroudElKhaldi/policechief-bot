@@ -43,9 +43,9 @@ class ADBDevice:
             out = subprocess.run(["adb", "devices"], capture_output=True, text=True, timeout=10).stdout
         except Exception:
             return False
-        lines = [l for l in out.splitlines()[1:] if l.strip().endswith("device")]
+        lines = [line for line in out.splitlines()[1:] if line.strip().endswith("device")]
         if self.serial:
-            return any(l.startswith(self.serial) for l in lines)
+            return any(line.startswith(self.serial) for line in lines)
         return len(lines) == 1
 
     def screen_size(self) -> tuple[int, int]:

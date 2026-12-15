@@ -92,7 +92,7 @@ class Surveyor:
             for i in range(int(page.get("swipes", 0)) + 1):
                 if i:
                     self._swipe()
-                new = [l for l in self._read() if l not in lines]
+                new = [line for line in self._read() if line not in lines]
                 if i and not new:
                     break                              # end of the list
                 lines += new

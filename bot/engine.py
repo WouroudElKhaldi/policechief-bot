@@ -343,7 +343,7 @@ class Engine:
         x1, y1, x2, y2 = self.vision._scale_region(self.screens.get("chat_region", [0, 0, 1, 1]), img)
         lines = [b.text for b in self.vision.ocr.read(img[y1:y2, x1:x2]) if b.text.strip()]
         known = {c["text"] for c in self.chat}
-        new = [l for l in lines if l not in known]
+        new = [line for line in lines if line not in known]
         for line in new:
             self.chat.append({"t": dt.datetime.now().strftime("%H:%M"), "text": line})
         if new:

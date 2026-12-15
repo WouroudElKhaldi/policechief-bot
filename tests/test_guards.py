@@ -91,3 +91,43 @@ def test_ocr_overlap_merge():
     m = Vision.merge_line
     assert m([TextBox("0.2M", (39, 0, 108, 40), 1), TextBox("80", (6, 0, 50, 40), 1)]) == "80.2M"
     assert m([TextBox("3.1M", (0, 0, 89, 40), 1)]) == "3.1M"
+
+
+# ── damaged files: when the bot doesn't know what it spent, it stops spending ──
+HALF_WRITTEN = '{"2026-12-15": {"spent": 900, "lo'
+
+
+def test_damaged_gem_file_locks_gems_instead_of_resetting_the_cap(tmp_path):
+    path = tmp_path / "g.json"
+    path.write_text(HALF_WRITTEN)
+    led = GemLedger(path, daily_cap=1000)
+    assert led.remaining() == 0
+    with pytest.raises(GuardViolation):
+        led.require(1)
+    assert GemLedger(path, 1000).remaining() == 0                              # a restart doesn't unlock it
+    assert (tmp_path / "g.json.damaged").read_text() == HALF_WRITTEN           # nothing is thrown away
+
+
+def test_damaged_budget_file_leaves_no_daily_share(tmp_path):
+    path = tmp_path / "b.json"
+    path.write_text(HALF_WRITTEN)
+    cfg = {"gas": {"floor": 0, "daily_spend_max_pct": 50}}
+    for _ in range(2):                                                         # also after a restart
+        budget = ResourceBudget.from_config(cfg, path)
+        budget.observe({"gas": 1_000_000})
+        assert budget.daily_allowance_left("gas") == 0
+
+
+def test_a_crash_while_saving_keeps_the_old_limits(tmp_path, monkeypatch):
+    path = tmp_path / "g.json"
+    led = GemLedger(path, daily_cap=1000)
+    led.record(700)
+
+    def crash(*_args, **_kwargs):
+        raise OSError("power cut")
+
+    monkeypatch.setattr("bot.files.json.dump", crash)
+    with pytest.raises(OSError):
+        led.record(100)
+    monkeypatch.undo()
+    assert GemLedger(path, 1000).remaining() == 300

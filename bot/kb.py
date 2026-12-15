@@ -46,7 +46,7 @@ def tokens(text: str) -> list[str]:
 def terms(text: str) -> list[str]:
     """Words plus adjacent word pairs, so "chief office" beats a doc that only says "chief"."""
     t = tokens(text)
-    return t + [f"{a}_{b}" for a, b in zip(t, t[1:])]
+    return t + [f"{a}_{b}" for a, b in zip(t, t[1:], strict=False)]
 
 
 @dataclass

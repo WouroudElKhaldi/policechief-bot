@@ -1,11 +1,14 @@
 """Small JSON stores: your PD profile, the bot's questions to you, and action history."""
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import threading
 import uuid
 from pathlib import Path
+
+from .files import DamagedFile, read_json, write_json
 
 _lock = threading.Lock()
 
@@ -21,19 +24,15 @@ class JsonFile:
 
     def load(self):
         with _lock:
-            if self.path.exists():
-                try:
-                    return json.loads(self.path.read_text(encoding="utf-8"))
-                except json.JSONDecodeError:
-                    pass
-            return json.loads(json.dumps(self.default))
+            try:
+                data = read_json(self.path)
+            except DamagedFile:
+                data = None   # the damaged file is kept next to it, so what you told the bot can be rescued
+            return copy.deepcopy(self.default) if data is None else data
 
     def save(self, data) -> None:
         with _lock:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(self.path)
+            write_json(self.path, data)
 
 
 class Profile:

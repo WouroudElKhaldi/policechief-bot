@@ -11,10 +11,11 @@ Three layers protect the owner:
 from __future__ import annotations
 
 import datetime as dt
-import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from .files import DamagedFile, read_json, write_json
 
 
 class GuardViolation(Exception):
@@ -105,20 +106,21 @@ class GemLedger:
         self.path = Path(path)
         self.cap = int(daily_cap)
         self.reset_hour = reset_hour
-        self._data = self._load()
         self.locked_reason: str | None = None   # set when something looks wrong; blocks all gem use today
+        self._data = self._load()
 
     def _load(self) -> dict:
-        if self.path.exists():
-            try:
-                return json.loads(self.path.read_text())
-            except json.JSONDecodeError:
-                pass
-        return {}
+        try:
+            return read_json(self.path) or {}
+        except DamagedFile as e:
+            # nobody knows what was spent today, so nothing more may be: locked on disk too, a restart doesn't help
+            self.locked_reason = str(e)
+            data = {self.today(): {"spent": 0, "log": [], "locked": True}}
+            write_json(self.path, data)
+            return data
 
     def _save(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self._data, indent=2))
+        write_json(self.path, self._data)
 
     def today(self) -> str:
         return game_day(reset_hour=self.reset_hour)
@@ -190,19 +192,18 @@ class ResourceBudget:
                                     allowed_for=r.get("allowed_for"))
                  for name, r in cfg.items()}
         b = cls(rules=rules, path=Path(path), reset_hour=reset_hour)
-        if b.path.exists():
-            try:
-                b._data = json.loads(b.path.read_text())
-            except json.JSONDecodeError:
-                b._data = {}
+        try:
+            b._data = read_json(b.path) or {}
+        except DamagedFile:
+            b._day()["locked"] = True   # today's spending is unknown: no daily share left until tomorrow
+            b._save()
         return b
 
     def _day(self) -> dict:
         return self._data.setdefault(game_day(reset_hour=self.reset_hour), {"start": {}, "spent": {}})
 
     def _save(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self._data, indent=2))
+        write_json(self.path, self._data)
 
     def observe(self, balances: dict[str, int | None]) -> None:
         """Remember the first balance seen each day (base for the daily % share)."""
@@ -220,6 +221,8 @@ class ResourceBudget:
         if not rule or rule.daily_spend_max_pct is None:
             return None
         day = self._day()
+        if day.get("locked"):
+            return 0
         start = day["start"].get(name)
         if start is None:
             return 0   # never spend a % budget before we've seen the balance
