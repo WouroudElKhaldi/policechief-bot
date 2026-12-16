@@ -7,6 +7,15 @@ You control it from a dashboard on your PC or your phone's browser.
 > ⚠️ Automating the game breaks most games' terms of service and can get an account banned.
 > The bot plays with human-like timing and rest breaks to lower the risk, but it can't remove it.
 
+## Screenshots
+
+Dry run, with sample numbers and no phone attached.
+
+<p align="center">
+  <img src="docs/screenshots/control-laptop.webp" width="74%" alt="The control page on a laptop" />
+  <img src="docs/screenshots/control-phone.webp" width="22%" alt="The control page on a phone" />
+</p>
+
 ---
 
 ## What protects you
