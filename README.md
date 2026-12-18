@@ -2,7 +2,7 @@
 
 Plays **Police Chief** (`com.slg.policewar`) on your Android phone. It sees the screen with OCR,
 thinks with DeepSeek, taps through ADB, and every move passes hard safety guards.
-You control it from a dashboard on your PC or your phone's browser.
+You control it from a web dashboard (FastAPI) on your PC or your phone's browser.
 
 > ⚠️ Automating the game breaks most games' terms of service and can get an account banned.
 > The bot plays with human-like timing and rest breaks to lower the risk, but it can't remove it.
